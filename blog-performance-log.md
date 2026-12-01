@@ -2087,3 +2087,55 @@ point, not noise. `local-seo-vs-national-seo` remains genuinely stuck,
 now past two months without a recrawl, with no new lever available.
 Zero clicks after roughly twenty-two weeks across 85 published posts
 remains the headline number worth being honest about.
+
+## 2026-12-01
+
+**Note on timing:** this check also covers the 2026-11-18 through
+2026-11-30 session gap (see blog-publish-log.md's 2026-12-01 entry for
+the full explanation). No indexing/performance checks were run on any
+of those 13 days either, logged here honestly rather than fabricated.
+
+**Indexing check (same 5 tracked URLs, via
+`GOOGLE_SEARCH_CONSOLE_INSPECT_URL`):**
+- `local-seo-vs-national-seo`: still **"Crawled - currently not
+  indexed,"** `lastCrawlTime` still `2026-09-17T19:03:49Z`, now 75 days
+  without a recrawl (up from 61 on 2026-11-17). Still the longest-stuck
+  post on the site, no new lever available.
+- `digital-marketing-for-home-services-businesses`: **"Discovered -
+  currently not indexed,"** unchanged again, now three consecutive
+  stable readings.
+- `digital-marketing-for-restaurants`: **changed** to **"URL is unknown
+  to Google,"** a regression from the "Discovered - currently not
+  indexed" reading held on both 2026-11-14 and 2026-11-17. This is a
+  real, verified change (not assumed), logged honestly as a regression
+  rather than smoothed over. No corrective action taken yet beyond
+  noting it; worth a focused re-check next run rather than assuming it
+  self-resolves.
+- `google-ai-mode-seo-guide-for-small-businesses`: **"Discovered -
+  currently not indexed,"** unchanged from 2026-11-17.
+- `digital-marketing-for-tour-operators-and-travel-agencies`:
+  **"Discovered - currently not indexed,"** unchanged from 2026-11-17.
+
+**Performance re-pull (90-day window, page dimension, `/blog/`,
+2026-08-31 to 2026-11-28, vs. the 2026-11-17 pull of 2026-08-20 to
+2026-11-17):**
+- `/blog/` index: **7 impressions (position 11.57)**, unchanged again.
+- `10-local-seo-tactics-that-fill-your-calendar`: **1 impression**
+  (position 1), down from 2 in the prior pull, a real small change as
+  the 90-day window rolled forward and an older impression aged out of
+  range, not a new ranking event.
+- Unchanged: `how-to-choose-an-seo-company-in-patna` 3 impressions
+  (position 1), `seo-company-hiring-guide` 4 (position 1),
+  `what-is-digital-marketing` 5 (position 2.6).
+- Zero clicks recorded across every row again. None of the 3 posts
+  published today show impressions yet, as expected at this age; the 3
+  posts from 2026-11-17 also show none yet.
+
+**Action items:** `digital-marketing-for-restaurants` regressing from
+"Discovered" to "URL is unknown to Google" is the one genuinely
+actionable item from this check, worth a dedicated re-inspection next
+run rather than assuming it's noise. `local-seo-vs-national-seo`
+remains stuck with no recrawl in 75 days, now well past two and a half
+months, with no new lever available. Zero clicks after roughly
+twenty-four weeks across 88 published posts remains the headline number
+worth being honest about.

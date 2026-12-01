@@ -3272,3 +3272,30 @@ existed:
   editing. Also bumped the top-level `sitemap.xml`'s own reference to
   `sitemap-resources.xml` from 2026-11-17 to 2026-12-01. Site now has
   88 total published posts (was 85 before this run).
+
+**Deploy verification: BLOCKED this run, not confirmed.** Per the
+standing Publish verification rule, nothing is reported "live" without
+a confirmed `conclusion: success` on the matching GitHub Actions run.
+That check could not be completed this run: the repository was renamed
+from `amankrshukla/webtechcore-website` to `amankrshukla/Kryvex-Media`
+on GitHub, this session's GitHub API access remains scoped to the old
+name, `gh api` against the old name hits a numeric-ID redirect the
+egress proxy refuses, and two attempts to reattach the renamed
+repository via `add_repo` (read, then push) were both denied by the
+permission layer, not by GitHub itself. The `mcp__github__actions_*`
+tools are also unavailable in this session (consistent with the
+org-wide GitHub MCP retirement noted elsewhere in this repo's history).
+**Net effect:** the commit (`4e37b0a34` on
+`claude/webtech-core-current-work-rsmbri`, fast-forwarded to `main`)
+was pushed successfully via git, and GitHub Pages' normal build
+process should pick it up the same as every prior push, but this run
+has no confirmed GitHub Actions success to point to. The sitemap
+resubmission (confirmed: "Sitemap 'https://kryvexmedia.com/
+sitemap.xml' successfully submitted for site
+'sc-domain:kryvexmedia.com'") was still completed, since that step
+doesn't depend on deploy confirmation. **The Cloudflare cache purge was
+deliberately skipped this run**, since CLAUDE.md's standing rule ties
+it to a confirmed-successful deploy, which this run could not establish.
+Both the deploy-success check and the Cloudflare purge are open
+follow-ups for whoever next has working GitHub API access on this
+repo under its current name.
