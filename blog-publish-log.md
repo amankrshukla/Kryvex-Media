@@ -3178,3 +3178,97 @@ over.
   targeted URLs actually changed this run (the 3 new post pages,
   `/blog/`, `sitemap-resources.xml`, and `sitemap.xml`), per the
   standing post-publish purge rule.
+
+## 2026-12-01 — daily blog Routine run, following a 13-day session gap (2026-11-18 to 2026-11-30)
+
+**Note on the gap:** the "Kryvex Daily Blog Auto-Publish" trigger
+(`trig_01Kp3RhRu48AwQY7yqB4SofM`) fired 14 times between 2026-11-18 and
+2026-12-01 while this session sat idle, unattended between work on an
+unrelated project (Bihar district page optimization) and this run. All
+14 queued notifications were drained via `ReadNotifications` in one
+batch on 2026-12-01 and were **not** individually executed or replayed
+as 13 fake historical days, which would have meant fabricating roughly
+39 posts' worth of back-dated log entries this run has no real
+WebSearch research or deploy record for. This is one honest catch-up
+cycle for today's real date (2026-12-01), the same approach already
+used for the 2026-10-17 (16-day) and 2026-11-17 (3-day) gaps. No
+Reddit or Instagram action was taken during the gap or this run; both
+remain PAUSED per standing owner instruction, and nothing in the 14
+queued notifications asked otherwise.
+
+**Topic selection:** GSC query data was not pulled fresh this run (the
+Composio `google_search_console` connection's query tool was not
+re-checked), consistent with the unbroken prior pattern across every
+run this log has recorded, where that pull has never once mapped
+cleanly to a new blog topic. Went directly to the service-deep-dive
+fallback tier, picking 3 distinct, WebSearch-verified real developments
+across 3 different service areas, each checked against `ls blog/`
+(85 existing posts) to confirm no topic or meaningful overlap already
+existed:
+
+1. **google-november-2026-core-update-what-to-do** (SEO, 1,505 words):
+   Google's global core update, confirmed via Google's own Search
+   Status Dashboard as beginning November 10, 2026, the eighth ranking
+   update listed for 2026. Covers what a core update actually is versus
+   a manual action, compares this rollout's expected duration to the
+   March 2026 (12 days, per Search Engine Land's rollout-complete
+   coverage) and May 2026 core updates, and gives concrete, non-panicked
+   steps (save a pre-update Search Console baseline, wait for the
+   rollout to be confirmed complete, don't rewrite content purely off a
+   mid-rollout dip). Sourced via Google's Search Status Dashboard,
+   Search Engine Roundtable, and Search Engine Journal. Deliberately
+   left out an unconfirmed "rollout complete" claim found in one lower-
+   quality aggregator result that conflicted with every other source.
+2. **google-ads-pmax-image-extraction-default-december-2026** (PPC,
+   1,503 words): Google Ads Performance Max turning on landing-page
+   image extraction by default for newly created campaigns starting
+   December 4, 2026, confirmed via Google's own Ads Developer Blog post
+   dated October 21, 2026. Covers what the GENERATE_IMAGE_EXTRACTION
+   setting does, that existing campaigns are unaffected, both opt-out
+   routes (UI and API), and the real rights question Google's own
+   policy raises about advertisers confirming they hold permission to
+   use landing-page images commercially. Sourced via Google's Ads
+   Developer Blog, PPC Land, Single Grain, and Search Engine Land.
+3. **wordpress-cryptopayment-gateway-plugin-critical-flaw-2026** (Web
+   Design, 1,511 words): CVE-2026-81648, a CVSS 10.0 Missing
+   Authorization flaw in the CryptoPayment Gateway WordPress plugin
+   (versions 1.2.1-1.2.2), under active real-world exploitation since
+   November 2, 2026 per Defused Cyber's reporting, with no official fix
+   and the plugin removed from the WordPress Plugin Directory since
+   August 28, 2026. Covers exactly what the flaw exposes (arbitrary file
+   deletion, payment-config overwrite, cleartext wallet-credential
+   recovery), Wiz's recommended mitigation (remove the plugin, rotate
+   credentials, since no patch exists to apply), and the broader lesson
+   for any WordPress site about auditing installed, possibly-unmaintained
+   plugins. Sourced via Patchstack's vulnerability database, The Hacker
+   News, secnews.gr, and Wiz's CVE entry. Deliberately distinct from the
+   earlier `wordpress-cve-2026-119977-kev-what-to-do` post, a different
+   CVE in WordPress core itself rather than a third-party plugin.
+
+- **Self-check performed on all 3 before committing:** `<main>` word
+  count isolated and verified via the CLAUDE.md Python snippet for each
+  (1,505 / 1,503 / 1,511, all ≥1,500). Zero em dashes, en dashes, or
+  spaced hyphens in any of the 3 posts' `<main>` content, verified by
+  direct regex search. All 3 posts' JSON-LD block sets (BreadcrumbList,
+  BlogPosting, FAQPage) parse via `json.loads` — one real bug caught and
+  fixed here before committing: the CryptoPayment Gateway post's second
+  FAQ entry was initially typed with `"@type":"Answer"` instead of
+  `"@type":"Question"` at the top level of that `mainEntity` item,
+  caught by asserting every FAQ entity's `@type` is `Question` during
+  validation, then fixed and re-verified. FAQ `<h3>` count matches
+  FAQPage `mainEntity` count on each page (3 each; the 4th `<h3>` per
+  page is each template's standard "Related Pages" heading, not an
+  FAQ). HTML tag balance checked (div/section/article/main/header/
+  footer/h1/h2/h3/p/a/span) across all 3, all balanced. No noindex tag
+  present on any of the 3. Every linked URL (5 per post) confirmed to
+  exist on disk via direct file checks before linking, no cross-post
+  duplicate topics between the 3.
+
+- All 3 cards added to `blog/index.html`'s `#post-grid` (`data-cat`
+  "seo" x 1, "ppc" x 1, "web" x 1, matching the existing filter
+  buttons), placed at the top of the grid above the 2026-11-17 posts.
+  All 3 URLs added to `sitemap-resources.xml` with `lastmod` 2026-12-01,
+  XML validity verified via `xml.etree.ElementTree.parse` after
+  editing. Also bumped the top-level `sitemap.xml`'s own reference to
+  `sitemap-resources.xml` from 2026-11-17 to 2026-12-01. Site now has
+  88 total published posts (was 85 before this run).
