@@ -2197,3 +2197,66 @@ without a recrawl. Zero clicks after roughly twenty-four weeks across
 91 published posts remains the headline number worth being honest
 about. The GitHub-access blocker from 2026-12-01 is unresolved as of
 this entry.
+
+## 2026-12-03
+
+Standing indexing/performance check alongside today's 3-post publish
+(google-ads-ai-public-figure-impersonation-policy-2026,
+ai-search-local-visibility-gap-2026,
+facebook-deleting-additional-profiles-december-2026). The mandatory
+GitHub Actions deploy-verification step for today's publish remains
+blocked (repo renamed `amankrshukla/webtechcore-website` ->
+`amankrshukla/Kryvex-Media`, this session's GitHub API access still
+pinned to the old name; `add_repo` denied by the permission layer on
+2026-12-01 and 2026-12-02, and the owner has been told plainly but has
+not yet reattached access) - see blog-publish-log.md's entry for today
+for the full detail. Nothing from today's publish is being called
+"live" until that check can run.
+
+**Indexing check (5 tracked URLs, the 3 posts from 2026-12-01, and the
+3 posts from 2026-12-02, all via `GOOGLE_SEARCH_CONSOLE_INSPECT_URL`):**
+- `local-seo-vs-national-seo`: still **"Crawled - currently not
+  indexed,"** `lastCrawlTime` still `2026-09-17T19:03:49Z`, now 77 days
+  without a recrawl.
+- `digital-marketing-for-home-services-businesses`: **"Discovered -
+  currently not indexed,"** unchanged.
+- `digital-marketing-for-restaurants`: **"Discovered - currently not
+  indexed,"** unchanged from the 2026-12-02 recovery - holding steady
+  this time rather than flipping again.
+- `google-ai-mode-seo-guide-for-small-businesses`: **"Discovered -
+  currently not indexed,"** unchanged.
+- `digital-marketing-for-tour-operators-and-travel-agencies`:
+  **"Discovered - currently not indexed,"** unchanged.
+- The 3 posts published 2026-12-01 (`google-november-2026-core-update-what-to-do`,
+  `google-ads-pmax-image-extraction-default-december-2026`,
+  `wordpress-cryptopayment-gateway-plugin-critical-flaw-2026`) all
+  still show **"URL is unknown to Google"** at 2 days old.
+- The 3 posts published 2026-12-02 (`linkedin-ai-ad-tools-small-business-2026`,
+  `yelp-ai-assistant-local-business-visibility-2026`,
+  `nextdoor-ai-ads-local-business-2026`) all show **"URL is unknown to
+  Google"** at 1 day old, expected at this age.
+- Today's 3 new posts were not inspected (0 days old, no signal yet).
+
+**Performance re-pull (90-day window, page dimension, `/blog/`,
+2026-09-05 to 2026-12-03, vs. the 2026-12-02 pull of 2026-09-03 to
+2026-12-01):**
+- `/blog/` index: **7 impressions (position 11.57)**, unchanged. 5th
+  consecutive flat pull now on this row.
+- Unchanged: `how-to-choose-an-seo-company-in-patna` 3 impressions
+  (position 1), `seo-company-hiring-guide` 4 (position 1),
+  `what-is-digital-marketing` 5 (position 2.6).
+- Zero clicks recorded across every row again. None of today's 3 new
+  posts, the 2026-12-02 posts, or the 2026-12-01 posts show impressions
+  yet, as expected at this age.
+
+**Action items:** `digital-marketing-for-restaurants` holding steady at
+"Discovered - currently not indexed" for the first time after real
+back-and-forth over the last two checks is a mildly positive signal,
+one more stable check would make it worth calling settled.
+`local-seo-vs-national-seo` remains stuck at 77 days without a recrawl,
+no new lever available. The `/blog/` performance numbers are now flat
+across 5 consecutive pulls, a real plateau rather than noise at this
+point. Zero clicks after roughly twenty-five weeks across 94 published
+posts remains the headline number worth being honest about. The
+GitHub-access blocker is unresolved as of this entry, now spanning 3
+consecutive publish days (2026-12-01, 2026-12-02, 2026-12-03).

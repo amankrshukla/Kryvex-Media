@@ -3401,3 +3401,97 @@ developments (not variations on one news item):
   back to "Discovered - currently not indexed," `local-seo-vs-national-seo`
   remains stuck at 76 days without a recrawl, and the `/blog/` 90-day
   performance pull is flat again with zero clicks.
+
+## 2026-12-03
+
+Daily blog automation, 3 posts, service-deep-dive fallback tier (no
+industry pages remained uncovered as of 2026-10-27, so all 3 came from
+real platform/policy developments verified via WebSearch).
+
+1. **google-ads-ai-public-figure-impersonation-policy-2026** (PPC,
+   1,608 words): Google's November 11, 2026 clarification to its
+   Unacceptable Business Practices policy (notice 18891933) bars
+   AI-generated ads that impersonate a real public figure, even when
+   the ad discloses AI use. Covers who counts as a "public figure"
+   under the policy, how this fits with Google's broader Gemini-based
+   ad-review enforcement, and what a small business using AI ad
+   creative should actually check in its existing campaigns. Sourced
+   via Search Engine Roundtable, PPC Land, and Search Engine Journal
+   coverage of the policy update.
+   URL: https://kryvexmedia.com/blog/google-ads-ai-public-figure-impersonation-policy-2026/
+
+2. **ai-search-local-visibility-gap-2026** (Local SEO, 1,545 words):
+   SOCi's 2026 Local Visibility Index, analyzing 350,000+ business
+   locations, found ChatGPT recommends just 1.2% of local businesses,
+   Perplexity 7.4%, and Gemini 11%, versus Google's local 3-pack at
+   35.9%; business profile accuracy ran ~68% on ChatGPT/Perplexity
+   versus ~100% on Gemini (grounded in Google Maps data). Also covers
+   Yext's November 19, 2026 reporting that OpenTable has become a
+   ChatGPT launch partner for restaurant recommendations. Argues the
+   real-numbers case for keeping Google Business Profile and local SEO
+   fundamentals as the priority over a separate "AI search strategy."
+   Sourced via Search Engine Land's coverage of the SOCi index and the
+   Yext roundup.
+   URL: https://kryvexmedia.com/blog/ai-search-local-visibility-gap-2026/
+
+3. **facebook-deleting-additional-profiles-december-2026** (Social,
+   1,505 words): Meta's November 12, 2026 announcement that it is
+   permanently deleting all additional Facebook profiles (the
+   up-to-4-extra-profiles feature launched September 2023) after
+   December 14, 2026. Covers what is and is not affected (main profiles
+   and Business Pages are untouched), the real risk to Facebook Group
+   administration tied to an additional profile, and the concrete
+   pre-deadline checklist. Sourced via TechRepublic, Social Media
+   Today, BetaNews, and Meta's own help center/about.fb.com pages.
+   URL: https://kryvexmedia.com/blog/facebook-deleting-additional-profiles-december-2026/
+
+- **Self-check performed on all 3 before committing:** `<main>` word
+  count isolated and verified via the CLAUDE.md Python snippet for each
+  (1,608 / 1,545 / 1,505, all >=1,500). Zero em dashes, en dashes, or
+  spaced hyphens anywhere in any of the 3 posts (checked across the
+  whole file, not just visible body copy). All 3 posts' JSON-LD block
+  sets (BreadcrumbList, BlogPosting, FAQPage) parse via `json.loads`,
+  no errors this run. FAQ `<h3>` count matches FAQPage `mainEntity`
+  count on each page (3 each, plus the shared "Related Pages" h3 from
+  the template, consistent with every prior post). `<meta charset="utf-8">`
+  placed as the literal first line inside `<head>` on all 3. No noindex
+  tag introduced on any of the 3. Every linked URL (4-5 per post)
+  confirmed to exist on disk via direct file checks before linking.
+
+- All 3 cards added to `blog/index.html`'s `#post-grid` (`data-cat`
+  "ppc" x 1, "seo" x 1, "social" x 1, matching the existing filter
+  buttons), placed at the top of the grid above the 2026-12-02 posts.
+  All 3 URLs added to `sitemap-resources.xml` with `lastmod`
+  2026-12-03, XML validity verified via `xml.etree.ElementTree.parse`
+  after editing. Also bumped the top-level `sitemap.xml`'s own
+  reference to `sitemap-resources.xml` from 2026-12-02 to 2026-12-03.
+  Site now has 94 total published posts (was 91 before this run).
+
+- **Git:** all 3 post files + `blog/index.html` + both sitemap edits
+  bundled into one commit (`5cd1b0907`), pushed to
+  `claude/webtech-core-current-work-rsmbri` and fast-forwarded to
+  `main` (both pushes confirmed successful via plain `git push`, which
+  continues to work fine despite the GitHub API blocker below, since
+  it is a separate credential path).
+
+- **Sitemap resubmission:** confirmed - "Sitemap
+  'https://kryvexmedia.com/sitemap.xml' successfully submitted for site
+  'sc-domain:kryvexmedia.com'".
+
+- **Deploy verification and Cloudflare purge: still blocked.** Same
+  root cause as 2026-12-01 and 2026-12-02: the GitHub repo was renamed
+  `amankrshukla/webtechcore-website` -> `amankrshukla/Kryvex-Media`,
+  and this session's GitHub API/`gh` access is still scoped to the old
+  name (`gh api` against the old name hits a numeric-ID redirect the
+  proxy refuses; against the new name it reports GitHub access isn't
+  enabled for this session). Per explicit instruction from the parent
+  session, `add_repo` was NOT retried this run (it was denied twice
+  already on 2026-12-01/02, the second time flagged "Undermining
+  Oversight" by the permission layer, a clear signal to stop retrying
+  rather than keep attempting the same blocked action). The owner has
+  been told plainly in chat and has not yet reattached GitHub access
+  under the new repo name. Nothing from today's publish is being
+  reported as live, and the Cloudflare cache purge (which depends on a
+  confirmed successful deploy per the standing rule) has not been run
+  for the same reason. This is now the third consecutive publish day
+  affected.
