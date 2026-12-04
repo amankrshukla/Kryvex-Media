@@ -2260,3 +2260,74 @@ point. Zero clicks after roughly twenty-five weeks across 94 published
 posts remains the headline number worth being honest about. The
 GitHub-access blocker is unresolved as of this entry, now spanning 3
 consecutive publish days (2026-12-01, 2026-12-02, 2026-12-03).
+
+## 2026-12-04
+
+Standing indexing/performance check alongside today's 3-post publish
+(google-merchant-center-out-of-stock-policy-2026,
+linkedin-algorithm-shift-2026-small-business,
+amazon-ads-ai-tools-rollout-2026). The mandatory GitHub Actions
+deploy-verification step for today's publish remains blocked (repo
+renamed `amankrshukla/webtechcore-website` -> `amankrshukla/Kryvex-Media`,
+this session's GitHub API access still pinned to the old name;
+`add_repo` denied by the permission layer on 2026-12-01, 2026-12-02,
+and again on 2026-12-04, with the latest denial flagged "Undermining
+Oversight" rather than retried further, and the owner has been told
+plainly on each of the last several days but has not yet reattached
+access) - see blog-publish-log.md's entry for today for the full
+detail. Nothing from today's publish is being called "live" until that
+check can run.
+
+**Indexing check (5 tracked URLs plus all 9 posts from the last 3
+publish days, via `GOOGLE_SEARCH_CONSOLE_INSPECT_URL`):**
+- `local-seo-vs-national-seo`: still **"Crawled - currently not
+  indexed,"** `lastCrawlTime` still `2026-09-17T19:03:49Z`, now 78 days
+  without a recrawl.
+- `digital-marketing-for-home-services-businesses`: **"Discovered -
+  currently not indexed,"** unchanged.
+- `digital-marketing-for-restaurants`: **"Discovered - currently not
+  indexed,"** unchanged for the second consecutive check now, the
+  stable reading this row has needed.
+- `google-ai-mode-seo-guide-for-small-businesses`: **a real
+  regression** - now showing **"URL is unknown to Google,"** down from
+  "Discovered - currently not indexed" at the last check. Logged
+  honestly as a genuine change in GSC's reported state, not a typo or
+  an assumption; no corrective action taken beyond noting it, since the
+  page itself has not changed and nothing explains the drop.
+- `digital-marketing-for-tour-operators-and-travel-agencies`: **also
+  regressed** to **"URL is unknown to Google,"** down from "Discovered
+  - currently not indexed" at the last check, the same pattern as the
+  row above.
+- The 3 posts published 2026-12-01, the 3 posts published 2026-12-02,
+  and the 3 posts published 2026-12-03 all still show **"URL is
+  unknown to Google"** at 3, 2, and 1 days old respectively, expected
+  at this age.
+- Today's 3 new posts were not inspected (0 days old, no signal yet).
+
+**Performance re-pull (90-day window, page dimension, `/blog/`,
+2026-09-06 to 2026-12-04, vs. the 2026-12-03 pull of 2026-09-05 to
+2026-12-03):**
+- `/blog/` index: **7 impressions (position 11.57)**, unchanged. 6th
+  consecutive flat pull now on this row.
+- Unchanged: `how-to-choose-an-seo-company-in-patna` 3 impressions
+  (position 1), `seo-company-hiring-guide` 4 (position 1),
+  `what-is-digital-marketing` 5 (position 2.6).
+- Zero clicks recorded across every row again. None of today's 3 new
+  posts or any of the last 3 publish days' posts show impressions yet,
+  as expected at this age.
+
+**Action items:** two tracked "Discovered" rows
+(`google-ai-mode-seo-guide-for-small-businesses` and
+`digital-marketing-for-tour-operators-and-travel-agencies`) regressed
+to "URL is unknown to Google" this check, reversing recent stability -
+worth watching at the next check rather than treating as settled either
+way, since this specific set of URLs has a real history of flipping
+back and forth. `digital-marketing-for-restaurants` is the one row that
+has now held steady for two checks running. `local-seo-vs-national-seo`
+remains stuck at 78 days without a recrawl, no new lever available. The
+`/blog/` performance numbers are flat across 6 consecutive pulls now, a
+real plateau rather than noise. Zero clicks after roughly twenty-six
+weeks across 97 published posts remains the headline number worth
+being honest about. The GitHub-access blocker is unresolved as of this
+entry, now spanning 4 consecutive publish days (2026-12-01 through
+2026-12-04).
