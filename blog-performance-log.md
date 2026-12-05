@@ -2331,3 +2331,78 @@ weeks across 97 published posts remains the headline number worth
 being honest about. The GitHub-access blocker is unresolved as of this
 entry, now spanning 4 consecutive publish days (2026-12-01 through
 2026-12-04).
+
+## 2026-12-05
+
+Standing indexing/performance check alongside today's 3-post publish
+(klaviyo-ai-agents-email-marketing-2026, ftc-fake-reviews-rule-small-
+business-2026, uk-cma-google-fair-ranking-requirement-2026). The
+mandatory GitHub Actions deploy-verification step for today's publish
+remains blocked, now 5 consecutive publish days (2026-12-01 through
+2026-12-05) - same repo-rename root cause as every prior entry this
+week (`amankrshukla/webtechcore-website` -> `amankrshukla/Kryvex-Media`,
+session's GitHub API scope still pinned to the old name). `add_repo`
+and `gh api` were not retried this run per standing instruction - see
+blog-publish-log.md's entry for today for the full detail. Nothing from
+today's publish is being called "live" until that check can run.
+
+**Indexing check (5 tracked URLs plus the 3 posts published
+2026-12-04, via `GOOGLE_SEARCH_CONSOLE_INSPECT_URL`):**
+- `local-seo-vs-national-seo`: still **"Crawled - currently not
+  indexed,"** `lastCrawlTime` still `2026-09-17T19:03:49Z`, now 79 days
+  without a recrawl.
+- `digital-marketing-for-home-services-businesses`: **"Discovered -
+  currently not indexed,"** unchanged.
+- `digital-marketing-for-restaurants`: **"Discovered - currently not
+  indexed,"** unchanged for a third consecutive check now, the most
+  stable this row has been in weeks.
+- `google-ai-mode-seo-guide-for-small-businesses`: **recovered** -
+  back to **"Discovered - currently not indexed,"** reversing
+  yesterday's regression to "URL is unknown to Google." Logged as a
+  real change, not a correction of yesterday's reading; this specific
+  URL has a documented history of flipping back and forth and this is
+  one more data point in that pattern, not evidence it has settled.
+- `digital-marketing-for-tour-operators-and-travel-agencies`: **also
+  recovered** to **"Discovered - currently not indexed,"** the same
+  pattern as the row above.
+- The 3 posts published 2026-12-04
+  (google-merchant-center-out-of-stock-policy-2026,
+  linkedin-algorithm-shift-2026-small-business,
+  amazon-ads-ai-tools-rollout-2026) all show **"URL is unknown to
+  Google"** at 1 day old, expected at this age.
+- Today's 3 new posts were not inspected (0 days old, no signal yet).
+
+**Performance re-pull (90-day window, page dimension, `/blog/`,
+2026-09-08 to 2026-12-03, vs. the 2026-12-04 pull of 2026-09-06 to
+2026-12-04):**
+- `/blog/` index: **7 impressions (position 11.57)**, unchanged, a 7th
+  consecutive flat reading on this specific row.
+- `how-to-choose-an-seo-company-in-patna`: **2 impressions (position
+  1)**, down from 3 impressions at the last pull - a small real change,
+  not treated as a trend off one data point.
+- `seo-company-hiring-guide`: **4 impressions (position 1)**,
+  unchanged.
+- `what-is-digital-marketing`: **4 impressions (position 3)**, down
+  from 5 impressions (position 2.6) at the last pull - also a small
+  real change in both impressions and position.
+- Zero clicks recorded across every row again. None of today's 3 new
+  posts or the 2026-12-04 posts show impressions yet, as expected at
+  this age.
+
+**Action items:** the two previously-regressed "Discovered" rows
+reversed back this check, consistent with this specific URL set's long
+history of flipping rather than settling either way - worth continued
+plain monitoring, not a claim either direction.
+`digital-marketing-for-restaurants` has now held for three consecutive
+checks, the longest stable run that row has had.
+`local-seo-vs-national-seo` remains stuck at 79 days without a recrawl,
+no new lever available. The `/blog/` index row itself stayed flat for a
+7th consecutive pull, but two of the three individual tracked post rows
+moved slightly this time (both down), the first real movement in this
+specific tracked set in several checks - worth noting plainly rather
+than folding into the "flat plateau" language used for recent prior
+entries, since that framing no longer accurately describes every row.
+Zero clicks after roughly twenty-seven weeks across 100 published posts
+remains the headline number worth being honest about. The GitHub-access
+blocker is unresolved as of this entry, now spanning 5 consecutive
+publish days (2026-12-01 through 2026-12-05).

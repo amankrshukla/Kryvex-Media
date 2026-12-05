@@ -3576,3 +3576,103 @@ fallback tier, each a distinct platform/policy angle:
 - **Sitemap resubmission:** confirmed - "Sitemap
   'https://kryvexmedia.com/sitemap.xml' successfully submitted for site
   'sc-domain:kryvexmedia.com'".
+
+## 2026-12-05
+
+3 posts published, service-area deep-dive fallback tier (GSC query data not
+re-queried this run; prior runs have consistently confirmed it doesn't
+cleanly map to new topics, so this run went straight to the fallback tier
+per the routine's own instructions).
+
+1. **klaviyo-ai-agents-email-marketing-2026** (Email & SMS Marketing,
+   1,565 words): Klaviyo's Composer and Customer Agent AI agents, moved
+   from private beta (March 24, 2026, per Klaviyo's own investor newsroom
+   release) to public beta (June 30, 2026, per Klaviyo's own newsroom) to
+   broader availability since. Composer answers data questions, runs
+   scheduled analyses/audits, and saves reusable workflow "skills."
+   Customer Agent handles shopper conversations across web chat, email,
+   SMS, and WhatsApp in 100+ languages and writes captured preferences
+   back to the shopper's profile in real time. Sourced via
+   klaviyo.com/newsroom/composer, the investor release, and a Klaviyo
+   community Q2 2026 release-notes post. Noted honestly: Klaviyo's own
+   September 9, 2026 K:BOS platform-update post still lists some advanced
+   Composer capabilities (SQL-level queries) as in preview, so "out of
+   preview" does not mean every feature has rolled out evenly.
+   URL: https://kryvexmedia.com/blog/klaviyo-ai-agents-email-marketing-2026/
+
+2. **ftc-fake-reviews-rule-small-business-2026** (Content Marketing,
+   1,571 words): The FTC's Trade Regulation Rule on the Use of Consumer
+   Reviews and Testimonials, in effect since October 21, 2024 (FTC's own
+   August 2024 press release and the Federal Register filing), banning
+   fake/AI-generated reviews, reviews written on someone else's behalf,
+   selective suppression of negative reviews, and incentives conditioned
+   on review sentiment, with civil penalties up to roughly $51,744 per
+   violation (subject to inflation adjustment) and the FTC's stated
+   position that each fake review can count as a separate violation.
+   Sourced via ftc.gov's own announcement and the Federal Register text,
+   cross-checked against Morgan Lewis, Goodwin, and Manatt law-firm
+   summaries for the penalty figure and disclosure-duty details.
+   URL: https://kryvexmedia.com/blog/ftc-fake-reviews-rule-small-business-2026/
+
+3. **uk-cma-google-fair-ranking-requirement-2026** (Local SEO, 1,534
+   words): The UK CMA's Fair Ranking Conduct Requirement on Google
+   Search, imposed June 17, 2026 under Google's October 2025 strategic
+   market status designation, with a compliance deadline of December 17,
+   2026 (this month). Requires Google to rank organic results (including
+   AI search features) on objective, non-discriminatory criteria and give
+   advance notice of material ranking changes, with a complaints
+   mechanism, but does not force disclosure of the ranking algorithm.
+   Also noted a real criticism from publishers: a 6-month live-testing
+   exemption built into the requirement. Sourced via gov.uk's own
+   fair-ranking-conduct-requirement page, CMA press releases, and
+   Press Gazette's coverage of publisher criticism.
+   URL: https://kryvexmedia.com/blog/uk-cma-google-fair-ranking-requirement-2026/
+
+- **Self-check performed on all 3 before committing:** `<main>` word
+  count isolated and verified via the CLAUDE.md Python snippet (1,565 /
+  1,571 / 1,534, all ≥1,500 after a first draft came in short on all
+  three and was expanded with genuine additional sections rather than
+  padding). Zero em dashes, en dashes, or spaced hyphens anywhere in
+  `<main>` content or meta tags, verified by direct regex search. All 3
+  posts' JSON-LD block sets (BreadcrumbList, BlogPosting, FAQPage) parse
+  via `json.loads`. One real bug caught and fixed before verification:
+  the klaviyo post's callout box had a stray extra `</path>` closing tag
+  left over from editing the SVG icon markup, caught and fixed before
+  the tag-balance check was run clean. FAQ `<h3>` count matches FAQPage
+  `mainEntity` count on each page (3 each; the 4th `<h3>` per page is the
+  standard "Related Pages" section heading present in every post on the
+  site). `<meta charset="utf-8">` placed as the literal first line
+  inside `<head>` on all 3. No noindex tag introduced on any of the 3.
+  Every linked URL (4-5 per post) confirmed to exist on disk via direct
+  file checks before linking, not assumed.
+
+- All 3 cards added to `blog/index.html`'s `#post-grid` (`data-cat` "seo"
+  x 1, "content" x 1, "email" x 1, matching the existing filter buttons),
+  placed at the top of the grid above the 2026-12-04 posts. All 3 URLs
+  added to `sitemap-resources.xml` with `lastmod` 2026-12-05, XML
+  validity verified via `xml.etree.ElementTree.parse` after editing.
+  Also bumped the top-level `sitemap.xml`'s own reference to
+  `sitemap-resources.xml` from 2026-12-04 to 2026-12-05. Site now has
+  100 total published posts (was 97 before this run).
+
+- **Git:** all 3 post files + `blog/index.html` + both sitemap edits
+  bundled into one commit (`554939eab`), pushed to
+  `claude/webtech-core-current-work-rsmbri` and fast-forwarded to
+  `main`.
+
+- **Sitemap resubmission:** confirmed — "Sitemap
+  'https://kryvexmedia.com/sitemap.xml' successfully submitted for site
+  'sc-domain:kryvexmedia.com'".
+
+- **Deploy verification and Cloudflare purge: still blocked, now 5
+  consecutive publish days (2026-12-01 through 2026-12-05).** Same root
+  cause as every prior entry this week: the GitHub repo was renamed
+  `amankrshukla/webtechcore-website` -> `amankrshukla/Kryvex-Media`, and
+  this session's GitHub API/gh scope is still pinned to the old name.
+  Per standing instruction from the owner's side of this thread, `gh
+  api` and `add_repo` were NOT retried again this run (prior attempts
+  were explicitly denied by the permission layer, the later ones flagged
+  "Undermining Oversight"). Nothing from today's publish is being
+  reported as live. The owner has been told plainly on each of the last
+  several days; re-granting GitHub access under the renamed repo (or
+  otherwise instructing how to proceed) is what unblocks this.
